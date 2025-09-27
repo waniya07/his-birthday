@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Museum</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ffe6f0;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    h1 {
+      font-family: "Brush Script MT", cursive;
+      font-size: 3em;
+      margin: 20px;
+      color: #d63384;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      width: 80%;
+      margin: 0 auto;
+    }
+
+    .door {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .door:hover {
+      background: #ffd6eb;
+      transform: scale(1.05);
+    }
+
+    .door i {
+      font-size: 50px;
+      color: #d63384;
+      margin-bottom: 10px;
+    }
+
+    .room {
+      display: none;
+      padding: 20px;
+    }
+
+    .back-btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      border: none;
+      background: #d63384;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    /* Gallery */
+    .gallery img {
+      width: 200px;
+      margin: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.1);
+    }
+
+    /* Enlarged Image */
+    #enlarged {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2000;
+      background: rgba(0,0,0,0.8);
+      padding: 20px;
+      border-radius: 15px;
+    }
+
+    #enlarged img {
+      max-width: 90vw;
+      max-height: 80vh;
+      border-radius: 10px;
+    }
+
+    #enlarged span {
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      font-size: 2em;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* Floating Heart */
+    #floating-heart {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      font-size: 2.5rem;
+      color: pink;
+      cursor: pointer;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+
+    /* Video Popup */
+    #video-popup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 10px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+      z-index: 3000;
+    }
+
+    #video-popup iframe {
+      display: block;
+    }
+
+    #close-btn {
+      position: absolute;
+      top: 5px;
+      right: 15px;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Welcome to Our Little World</h1>
+
+  <!-- Main Page -->
+  <div id="main" class="grid">
+    <div class="door" onclick="openRoom('gallery')">
+      <i class="fas fa-images"></i>
+      <p>Gallery</p>
+    </div>
+    <div class="door" onclick="openRoom('audio')">
+      <i class="fas fa-music"></i>
+      <p>Audio</p>
+    </div>
+    <div class="door" onclick="openRoom('letters')">
+      <i class="fas fa-envelope"></i>
+      <p>Letters</p>
+    </div>
+    <div class="door" onclick="openRoom('future')">
+      <i class="fas fa-star"></i>
+      <p>Future Room</p>
+    </div>
+  </div>
+
+  <!-- Gallery Room -->
+  <div id="gallery" class="room">
+    <h2>Gallery</h2>
+    <div class="gallery">
+      <figure>
+        <img src="https://i.postimg.cc/KYMmV9x3/IMG-20250826-WA0006.jpg" alt="Pic1" onclick="enlarge(this)">
+        <figcaption>The time when you taught me the simplest thing, but it's still stuck with me. </figcaption>
+      </figure>
+      <figure>
+        <img src="https://i.postimg.cc/WbhCXd2z/IMG-20250829-172712-855.webp" alt="Pic2" onclick="enlarge(this)">
+        <figcaption>The sketches we've made of each other </figcaption>
+      </figure>
+      <figure>
+        <img src="https://i.postimg.cc/vHTFkPvx/IMG-20250826-WA0004.jpg" alt="Pic3" onclick="enlarge(this)">
+        <figcaption>Our first ever trend, when we were just friends </figcaption>
+      </figure>
+      <figure>
+        <img src="https://i.postimg.cc/V6m2R46f/IMG-20250826-WA0007.jpg" alt="Pic4" onclick="enlarge(this)">
+        <figcaption>Remember the contract we made together? </figcaption>
+      </figure>
+      <figure>
+        <img src="https://i.postimg.cc/9FgVf3ft/IMG-20250826-WA0005.jpg" alt="Pic5" onclick="enlarge(this)">
+        <figcaption>Our silly, goofy, loving video calls </figcaption>
+      </figure>
+      <figure>
+        <img src="https://i.postimg.cc/L5qDBZzp/Shuffle-image-1756495338796-5449490665025094472fullscreen.jpg" alt="Pic6" onclick="enlarge(this)">
+        <figcaption>Some of our memories I cherish alot(if only I could add them all)</figcaption>
+      </figure>
+    </div>
+    <button class="back-btn" onclick="goBack()">Back</button>
+  </div>
+
+  <!-- Enlarged Image -->
+  <div id="enlarged">
+    <span onclick="closeEnlarge()">&times;</span>
+    <img id="enlarged-img" src="">
+  </div>
+
+  <!-- Audio Room -->
+  <div id="audio" class="room">
+    <h2>Audios For You</h2>
+    <p>Play it when you miss me:</p>
+    <iframe src="https://drive.google.com/file/d/13ZgcyOJ7f7lV_0SCvD3757gGmdyGT97S/preview" width="300" height="60" allow="autoplay"></iframe>
+    <p>Play this for reassurance 
+:</p>
+    <iframe src="https://drive.google.com/file/d/1NFHs5EoqpANT5blNpz1sjK8zpzJBBKSd/preview" width="300" height="60" allow="autoplay"></iframe>
+    <p>Play this when you're having a rough time :</p>
+    <iframe src="https://drive.google.com/file/d/1noCRzY2-5dnuPoZ1p2jPEDwmhXcisrz7/preview" width="300" height="60" allow="autoplay"></iframe>
+    <p>Play this for a smile :</p>
+    <iframe src="https://drive.google.com/file/d/1t3a8V7le8yHQ48knvhbB2tvAoMAcADsa/preview" width="300" height="60" allow="autoplay"></iframe>
+    <button class="back-btn" onclick="goBack()">Back</button>
+  </div>
+
+  <!-- Letters Room -->
+  <div id="letters" class="room">
+    <h2>Letters For You</h2>
+    <p><b>Letter 1:</b> A note from my diary..
+Dear diary, he feels like home. 
+My heart has never felt as full as it does whenever I'm with him, talking to him. My life has changed so much more positively ever since I've met him. 3 years, we've come a long way together, we've seen all phases, stages of each other and loved each other through each one of them, that man brought out a part of me I thought I had lost, he helped me become the new version of me, the better version of me and I wanna love him with all that I have in myself. There's no one I'd rather spend my life with, I love him so much. He's everything I could ask for and more, his existence alone makes my little world brighter, I love my man my little baby my safe place. He never gave up on me and I never wanna give up on him. I love him so much. </p>
+    <p><b>Letter 2:</b> I'm proud of you.. 
+You're so lucky to love me-
+Jokes. But seriously now
+I'm so lucky to love you and be loved by you, amor. Today I wanna tell you how proud I am of you. From being the young camera shy mani to getting comfortable in your own (extremely beautiful and breathtaking) skin, from participating in mun to teaching your girl public speaking, from not knowing what you'll do in the future to getting into uni in America (in a field you were actually always interested about), becoming more confident and a stronger version of yourself, dealing with everything alone and never giving up, never giving up on us despite all the hardships and keeping me strong as well, I'm so proud of you jani, you've come such a long way, I'm so proud of all your achievements and I'd love to brag about my man, I always did, do and will keep looking up to you. If you ever doubt yourself, just know ill always be so proud of you. You're the best thing that's ever happened to me. I love you. </p>
+    <p><b>Letter 3:</b> A prayer for you... Mani, I need you to know I always keep praying for you, may it be when im with you or away from you, the distance doesn't matter. (I mean it does when it tears my heart apart staying away from you is hell in this world) but I always pray may allah keep you and our love in his protection, may you always find happiness in every chapter every day of your life, and may allah ease all that you go through alone without sharing it with anyone there are alot more but mein kiun btaun woh sab personal hain okay? .</p>
+    <button class="back-btn" onclick="goBack()">Back</button>
+  </div>
+
+  <!-- Future Room -->
+  <div id="future" class="room">
+    <h2>Future Room</h2>
+    <p>To the present you, I was supposed to write this letter to the future us, in this I wanted to express how I'd wanna celebrate your birthday but honestly I can't put my imagination in words.
+Other than baking a cake for you myself, getting all dressed up and agreeing on everything that u ask for, preparing hand made gifts for you and setting up a cozy romantic place with just us 2, spoiling you with so much love, there's alot more that comes in my mind when I think about our special occasions, and your birthday is one of the most special days for me. Bcs a prince was born and they named him abdulrehman.
+But you know what, I wanna turn this letter into a letter to your future self so here comes the girl, u fell in love with. 
+Hey love, it's me your high school sweetheart. 
+It's crazy how we met each other so randomly when we were kids, teens, when we had no idea we'd become such big parts of each other's life, had no idea we'd fall in love so hard that it would force us on our knees infront of our rabb. 
+I dont know where we both stand in the future, but the thought of you not being there in mine hurts me so much it breaks my heart into pieces, bcs you're the guy, the prince charming I always wanted, the type of love I have read about in books and the man of my dreams. 
+I don't know when our happy ever after is gonna start, but I want you to read this when you're a little less in love, read this when you're unsure about us, read this when you need to know about my love for you, read this when you feel lost in our relationship. 
+I have always, always loved you jani and I'll keep loving you more and more with each passing day. I wanna stay by your side in everything that we go through in every difficulty, every hardship, every "I'm unsure about this" decision, every raw vulnerable moment, I wanna love you through all of it. 
+You're the best thing that's ever happened to me and I pray our love keeps growing stronger for each other. ❤️‍🩹
+To the present you, do not give up on us. 
+And to the future you, I'm proud of you my love.</p>
+    <button class="back-btn" onclick="goBack()">Back</button>
+  </div>
+
+  <!-- Floating Heart -->
+  <div id="floating-heart">❤️</div>
+
+  <!-- Video Popup -->
+  <div id="video-popup">
+    <span id="close-btn">&times;</span>
+    <iframe 
+      src="https://drive.google.com/file/d/1_zV6tvP8Tl42E0dsltYPtQzTaxwWm7fo/preview?autoplay=1" 
+      width="640" height="480" 
+     allowfullscreen>
+    </iframe>
+  </div>
+
+  <script>
+    function openRoom(roomId) {
+      document.getElementById("main").style.display = "none";
+      document.querySelectorAll(".room").forEach(r => r.style.display = "none");
+      document.getElementById(roomId).style.display = "block";
+    }
+
+    function goBack() {
+      document.querySelectorAll(".room").forEach(r => r.style.display = "none");
+      document.getElementById("main").style.display = "grid";
+    }
+
+    function enlarge(img) {
+      document.getElementById("enlarged-img").src = img.src;
+      document.getElementById("enlarged").style.display = "block";
+    }
+
+    function closeEnlarge() {
+      document.getElementById("enlarged").style.display = "none";
+    }
+
+    // Floating Heart video popup
+    const heart = document.getElementById("floating-heart");
+    const popup = document.getElementById("video-popup");
+    const closeBtn = document.getElementById("close-btn");
+
+    heart.addEventListener("click", () => {
+      popup.style.display = "block";
+    });
+
+    closeBtn.addEventListener("click", () => {
+      popup.style.display = "none";
+    });
+  </script>
+</body>
+</html>
